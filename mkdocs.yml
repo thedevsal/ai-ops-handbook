@@ -1,0 +1,71 @@
+site_name: AI Ops Handbook
+site_description: How a non-technical developer pilots production software through AI
+site_author: Salvador Flores Vázquez
+repo_url: https://github.com/thedevsal/ai-ops-handbook
+copyright: Text CC BY 4.0, templates and code MIT
+strict: true
+# MkDocs excludes a docs/templates/ folder by default; ours holds pages, not theme files.
+exclude_docs: |
+  !/templates/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - Why this works: why-this-works.md
+  - The operating model: operating-model.md
+  - The rulebook:
+      - Overview: rules/index.md
+      - A. Changing code: rules/changing-code.md
+      - B. Testing and evidence: rules/testing.md
+      - C. Running things: rules/running-things.md
+      - D. Status and decisions: rules/status-and-decisions.md
+  - The delivery pipeline: delivery-pipeline.md
+  - Evaluation honesty: evaluation-honesty.md
+  - Security habits: security-habits.md
+  - Multiple agents: multiple-agents.md
+  - Talking to the owner: communicating.md
+  - What we got wrong: what-we-got-wrong.md
+  - Templates:
+      - Overview: templates/index.md
+      - Builder brief: templates/builder-brief.md
+      - Package checklist: templates/package-checklist.md
+      - Incident write-up: templates/incident-write-up.md
+      - Rules file: templates/rules-file.md

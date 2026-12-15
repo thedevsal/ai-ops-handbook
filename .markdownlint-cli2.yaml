@@ -1,0 +1,11 @@
+config:
+  default: true
+  MD013: false        # prose is wrapped by hand; long table rows are fine
+  MD033: false        # <br/> inside mermaid labels
+  MD024:
+    siblings_only: true
+  MD046:
+    style: fenced
+ignores:
+  - site/**
+  - LICENSE-TEXT
